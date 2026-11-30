@@ -22,6 +22,7 @@
     '.container > .imgsmall',
     '.container > .imgmedium',
     '.container > .morework',
+    '.post-navigation',
     '.snippets > h1',
     '.thumb-unit',
     '#footer'

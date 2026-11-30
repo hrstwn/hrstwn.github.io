@@ -27,7 +27,7 @@ function is_vimeolink(url, el) {
 // ─── State ───────────────────────────────────────────────────────────────────
 
 var lb;
-var images = [];   // all lb-trigger <img> elements on the page
+var images   = [];   // all lb-trigger <img> elements on the page
 var imgIndex = 0;    // which one is currently shown
 
 // ─── Open / close ────────────────────────────────────────────────────────────
@@ -36,10 +36,10 @@ function openImage(index, dir) {
   if (!lb) return;
   imgIndex = ((index % images.length) + images.length) % images.length;
 
-  var img = images[imgIndex];
-  var src = img.getAttribute('src');
-  var alt = img.getAttribute('alt') || '';
-  var dir = dir || 'in';   // 'in' | 'left' | 'right'
+  var img  = images[imgIndex];
+  var src  = img.getAttribute('src');
+  var alt  = img.getAttribute('alt') || '';
+  var dir  = dir || 'in';   // 'in' | 'left' | 'right'
 
   // If lightbox is already open, animate the swap; otherwise open it fresh.
   var alreadyOpen = lb.classList.contains('is-open');
@@ -58,13 +58,13 @@ function renderImage(src, alt) {
   var hasMultiple = images.length > 1;
   lb.innerHTML =
     '<button id="lb-close" aria-label="Close lightbox"></button>' +
-    (hasMultiple ? '<button id="lb-prev" aria-label="Previous image">←</button>' : '') +
+    (hasMultiple ? '<button id="lb-prev" aria-label="Previous image">&#8249;</button>' : '') +
     '<div class="lb-stage">' +
-    '<div class="lb-img-wrap lb-anim-in">' +
-    '<img src="' + src + '" alt="' + alt + '" />' +
+      '<div class="lb-img-wrap lb-anim-in">' +
+        '<img src="' + src + '" alt="' + alt + '" />' +
+      '</div>' +
     '</div>' +
-    '</div>' +
-    (hasMultiple ? '<button id="lb-next" aria-label="Next image">→</button>' : '') +
+    (hasMultiple ? '<button id="lb-next" aria-label="Next image">&#8250;</button>' : '') +
     (alt ? '<span class="lb-caption">' + alt + '</span>' : '');
 
   document.getElementById('lb-close').addEventListener('click', closeLightbox);
@@ -132,11 +132,11 @@ function openVideo(type, id) {
   lb.innerHTML =
     '<button id="lb-close" aria-label="Close lightbox"></button>' +
     '<div class="lb-stage">' +
-    '<div class="lb-video-wrap lb-anim-in">' +
-    '<div class="videoWrapper">' +
-    '<iframe src="' + src + '" allowfullscreen></iframe>' +
-    '</div>' +
-    '</div>' +
+      '<div class="lb-video-wrap lb-anim-in">' +
+        '<div class="videoWrapper">' +
+          '<iframe src="' + src + '" allowfullscreen></iframe>' +
+        '</div>' +
+      '</div>' +
     '</div>';
   lb.classList.add('is-open');
   document.body.classList.add('lb-lock');
@@ -157,9 +157,9 @@ function closeLightbox() {
 
 document.addEventListener('keydown', function (e) {
   if (!lb || !lb.classList.contains('is-open')) return;
-  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'Escape')      closeLightbox();
   if (e.key === 'ArrowRight' && images.length > 1) navigate(1);
-  if (e.key === 'ArrowLeft' && images.length > 1) navigate(-1);
+  if (e.key === 'ArrowLeft'  && images.length > 1) navigate(-1);
 });
 
 // ─── Init ────────────────────────────────────────────────────────────────────
@@ -213,14 +213,14 @@ document.addEventListener('DOMContentLoaded', function () {
       el.addEventListener('click', function (e) {
         e.preventDefault();
         // Treat linked images as one-off (no gallery nav)
-        var src = this.getAttribute('href');
+        var src   = this.getAttribute('href');
         var title = this.getAttribute('title') || src.split('/').pop().split('.')[0];
         lb.innerHTML =
           '<button id="lb-close" aria-label="Close lightbox"></button>' +
           '<div class="lb-stage">' +
-          '<div class="lb-img-wrap lb-anim-in">' +
-          '<img src="' + src + '" alt="' + title + '" />' +
-          '</div>' +
+            '<div class="lb-img-wrap lb-anim-in">' +
+              '<img src="' + src + '" alt="' + title + '" />' +
+            '</div>' +
           '</div>' +
           (title ? '<span class="lb-caption">' + title + '</span>' : '');
         lb.classList.add('is-open');
