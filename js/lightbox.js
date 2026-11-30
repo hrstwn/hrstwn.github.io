@@ -54,14 +54,66 @@ function openImage(index, dir) {
   }
 }
 
+function createPhotoCardHtml(src, alt) {
+  return '<div class="lb-photo-card">' +
+           '<div class="lb-photo-frame">' +
+             '<img src="' + src + '" alt="' + alt + '" />' +
+           '</div>' +
+         '</div>';
+}
+
+function getStackLayersHtml(activeIndex) {
+  if (images.length < 2) return '';
+  var nextIdx = (activeIndex + 1) % images.length;
+  var nextImg = images[nextIdx];
+  var nextSrc = nextImg ? nextImg.getAttribute('src') : '';
+  var nextAlt = nextImg ? (nextImg.getAttribute('alt') || '') : '';
+
+  var html = '<div class="lb-stack-bg">';
+  if (images.length > 2) {
+    var backIdx = (activeIndex + 2) % images.length;
+    var backImg = images[backIdx];
+    var backSrc = backImg ? backImg.getAttribute('src') : '';
+    var backAlt = backImg ? (backImg.getAttribute('alt') || '') : '';
+    html += '<div class="lb-stack-layer lb-stack-back">' +
+              '<div class="lb-photo-card">' +
+                '<div class="lb-photo-frame">' +
+                  '<img src="' + backSrc + '" alt="' + backAlt + '" />' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+  }
+  // Picture right below the current image is always the next picture
+  html += '<div class="lb-stack-layer lb-stack-next">' +
+            '<div class="lb-photo-card">' +
+              '<div class="lb-photo-frame">' +
+                '<img src="' + nextSrc + '" alt="' + nextAlt + '" />' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+  html += '</div>';
+  return html;
+}
+
+function bindStackListeners(container) {
+  var stackNextCard = container.querySelector('.lb-stack-next .lb-photo-card');
+  if (stackNextCard) {
+    stackNextCard.addEventListener('click', function (e) {
+      e.stopPropagation();
+      navigate(1);
+    });
+  }
+}
+
 function renderImage(src, alt) {
   var hasMultiple = images.length > 1;
   lb.innerHTML =
     '<button id="lb-close" aria-label="Close lightbox"></button>' +
     (hasMultiple ? '<button id="lb-prev" aria-label="Previous image">&#8249;</button>' : '') +
     '<div class="lb-stage">' +
+      getStackLayersHtml(imgIndex) +
       '<div class="lb-img-wrap lb-anim-in">' +
-        '<img src="' + src + '" alt="' + alt + '" />' +
+        createPhotoCardHtml(src, alt) +
       '</div>' +
     '</div>' +
     (hasMultiple ? '<button id="lb-next" aria-label="Next image">&#8250;</button>' : '') +
@@ -69,53 +121,160 @@ function renderImage(src, alt) {
 
   document.getElementById('lb-close').addEventListener('click', closeLightbox);
   if (hasMultiple) {
-    document.getElementById('lb-prev').addEventListener('click', function () { navigate(-1); });
-    document.getElementById('lb-next').addEventListener('click', function () { navigate(1); });
+    document.getElementById('lb-prev').addEventListener('click', function (e) {
+      e.stopPropagation();
+      navigate(-1);
+    });
+    document.getElementById('lb-next').addEventListener('click', function (e) {
+      e.stopPropagation();
+      navigate(1);
+    });
+    bindStackListeners(lb);
   }
 }
 
-function swapImage(src, alt, dir) {
+function updateStackLayers(activeIndex, dir) {
+  var stage = lb.querySelector('.lb-stage');
+  if (!stage) return;
+  var oldBg = stage.querySelector('.lb-stack-bg');
+  if (oldBg) oldBg.remove();
+
+  var temp = document.createElement('div');
+  temp.innerHTML = getStackLayersHtml(activeIndex);
+  var newBg = temp.firstElementChild;
+  if (newBg) {
+    var nextLayer = newBg.querySelector('.lb-stack-next');
+    var backLayer = newBg.querySelector('.lb-stack-back');
+    var animLayers = [];
+
+    if (dir === 'right' && backLayer && nextLayer) {
+      // Bottommost image lifts up & rotates from back (-5.5deg) to next (4.8deg)
+      nextLayer.classList.add('lb-stack-from-back');
+      animLayers.push({ el: nextLayer, cls: 'lb-stack-from-back' });
+
+      // New bottommost image fades and scales in
+      backLayer.classList.add('lb-stack-bottom-enter');
+      animLayers.push({ el: backLayer, cls: 'lb-stack-bottom-enter' });
+    } else if (dir === 'left' && backLayer) {
+      backLayer.classList.add('lb-stack-from-next');
+      animLayers.push({ el: backLayer, cls: 'lb-stack-from-next' });
+    } else {
+      var bottomLayer = backLayer || nextLayer;
+      if (bottomLayer) {
+        bottomLayer.classList.add('lb-stack-bottom-enter');
+        animLayers.push({ el: bottomLayer, cls: 'lb-stack-bottom-enter' });
+      }
+    }
+
+    stage.insertBefore(newBg, stage.firstChild);
+    bindStackListeners(newBg);
+
+    if (animLayers.length) {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          animLayers.forEach(function (item) {
+            item.el.classList.remove(item.cls);
+          });
+        });
+      });
+    }
+  }
+}
+
+function removeWrapAfterTransition(wrap, targetProp) {
+  var removed = false;
+  function cleanup() {
+    if (removed) return;
+    removed = true;
+    wrap.remove();
+  }
+  wrap.addEventListener('transitionend', function (e) {
+    if (e.target !== wrap && !e.target.classList.contains('lb-photo-card')) return;
+    if (!targetProp || e.propertyName === targetProp) {
+      cleanup();
+    }
+  });
+  window.setTimeout(cleanup, 520);
+}
+
+function swapImage(src, alt, dir, nextIndex) {
   var stage = lb.querySelector('.lb-stage');
   if (!stage) return;
 
-  // Animate the old wrap out
-  var oldWrap = stage.querySelector('.lb-img-wrap');
-  if (oldWrap) {
-    oldWrap.classList.add(dir === 'right' ? 'lb-anim-exit-left' : 'lb-anim-exit-right');
-  }
-
-  // Build new wrap, start off-screen
-  var newWrap = document.createElement('div');
-  newWrap.className = 'lb-img-wrap ' + (dir === 'right' ? 'lb-anim-enter-right' : 'lb-anim-enter-left');
-  newWrap.innerHTML = '<img src="' + src + '" alt="' + alt + '" />';
-  stage.appendChild(newWrap);
-
-  // Trigger reflow, then slide into view
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () {
-      newWrap.classList.remove('lb-anim-enter-right', 'lb-anim-enter-left');
-      newWrap.classList.add('lb-anim-in');
-      if (oldWrap) {
-        oldWrap.addEventListener('transitionend', function () {
-          oldWrap.remove();
-        }, { once: true });
-      }
-    });
+  // Clean up any wraps already mid-exit from rapid clicks
+  stage.querySelectorAll('.lb-img-wrap.lb-is-exiting').forEach(function (el) {
+    el.remove();
   });
+
+  var oldWrap = stage.querySelector('.lb-img-wrap');
+  var newWrap = document.createElement('div');
+
+  if (dir === 'right') {
+    // Next: current fades out on top; the next picture below animates slowly from rotated to normal
+    newWrap.className = 'lb-img-wrap lb-anim-enter-from-stack';
+    newWrap.innerHTML = createPhotoCardHtml(src, alt);
+    stage.appendChild(newWrap);
+
+    if (oldWrap) {
+      oldWrap.classList.remove('lb-anim-in');
+      oldWrap.classList.add('lb-is-exiting', 'lb-anim-fade-out');
+    }
+
+    updateStackLayers(nextIndex, dir);
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        newWrap.classList.remove('lb-anim-enter-from-stack');
+        if (oldWrap) {
+          removeWrapAfterTransition(oldWrap, 'opacity');
+        }
+      });
+    });
+  } else {
+    // Previous: current rotates a bit from normal into the stack; previous fades in & scales down from 1.1 to 1
+    newWrap.className = 'lb-img-wrap lb-anim-enter-prev';
+    newWrap.innerHTML = createPhotoCardHtml(src, alt);
+    stage.appendChild(newWrap);
+
+    if (oldWrap) {
+      oldWrap.classList.remove('lb-anim-in');
+      oldWrap.classList.add('lb-is-exiting', 'lb-anim-rotate-under');
+    }
+
+    updateStackLayers(nextIndex, dir);
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        newWrap.classList.remove('lb-anim-enter-prev');
+        if (oldWrap) {
+          removeWrapAfterTransition(oldWrap, 'transform');
+        }
+      });
+    });
+  }
 
   // Update caption
   var cap = lb.querySelector('.lb-caption');
-  if (cap) cap.textContent = alt;
+  if (cap) {
+    cap.textContent = alt;
+  } else if (alt) {
+    cap = document.createElement('span');
+    cap.className = 'lb-caption';
+    cap.textContent = alt;
+    lb.appendChild(cap);
+  }
 }
 
 function navigate(delta) {
   var dir = delta > 0 ? 'right' : 'left';
+  var nextIndex = (imgIndex + delta + images.length) % images.length;
   swapImage(
-    images[(imgIndex + delta + images.length) % images.length].getAttribute('src'),
-    images[(imgIndex + delta + images.length) % images.length].getAttribute('alt') || '',
-    dir
+    images[nextIndex].getAttribute('src'),
+    images[nextIndex].getAttribute('alt') || '',
+    dir,
+    nextIndex
   );
-  imgIndex = (imgIndex + delta + images.length) % images.length;
+  imgIndex = nextIndex;
   updateNav();
 }
 
@@ -219,7 +378,7 @@ document.addEventListener('DOMContentLoaded', function () {
           '<button id="lb-close" aria-label="Close lightbox"></button>' +
           '<div class="lb-stage">' +
             '<div class="lb-img-wrap lb-anim-in">' +
-              '<img src="' + src + '" alt="' + title + '" />' +
+              createPhotoCardHtml(src, title) +
             '</div>' +
           '</div>' +
           (title ? '<span class="lb-caption">' + title + '</span>' : '');
