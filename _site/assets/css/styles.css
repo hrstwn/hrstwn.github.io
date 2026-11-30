@@ -200,11 +200,15 @@ nav {
 }
 
 .cloud-bg {
-  inset: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
+  clip-path: inset(0);
   pointer-events: none;
   z-index: 0;
-  width: 100vw;
 }
 
 .cloud-item {
@@ -370,7 +374,7 @@ img {
 .post-navigation .post-nav-next a.is-previewing .post-nav-preview {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0) rotate(-1deg);
+  transform: translateY(0) rotate(-10deg);
 }
 .post-navigation .post-nav-previous a:hover::after, .post-navigation .post-nav-previous a.is-previewing::after,
 .post-navigation .post-nav-next a:hover::after,
