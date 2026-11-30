@@ -282,17 +282,19 @@ img {
   text-decoration: none;
   transition: all 0.2s ease;
 }
-.post-navigation .post-nav-previous a:hover,
-.post-navigation .post-nav-next a:hover {
+.post-navigation .post-nav-previous a:hover, .post-navigation .post-nav-previous a.is-previewing,
+.post-navigation .post-nav-next a:hover,
+.post-navigation .post-nav-next a.is-previewing {
   background: var(--light-blue);
   color: var(--dark-blue);
   transform: translateY(-2px);
 }
-.post-navigation .post-nav-previous a:hover .post-nav-preview,
-.post-navigation .post-nav-next a:hover .post-nav-preview {
+.post-navigation .post-nav-previous a:hover .post-nav-preview, .post-navigation .post-nav-previous a.is-previewing .post-nav-preview,
+.post-navigation .post-nav-next a:hover .post-nav-preview,
+.post-navigation .post-nav-next a.is-previewing .post-nav-preview {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0) rotate(-4deg);
+  transform: translateY(0) rotate(-7deg);
 }
 .post-navigation .post-nav-preview {
   position: absolute;
@@ -350,8 +352,9 @@ img {
     background: #252525;
     color: var(--white);
   }
-  .post-navigation .post-nav-previous a:hover,
-  .post-navigation .post-nav-next a:hover {
+  .post-navigation .post-nav-previous a:hover, .post-navigation .post-nav-previous a.is-previewing,
+  .post-navigation .post-nav-next a:hover,
+  .post-navigation .post-nav-next a.is-previewing {
     background: #2f3e46;
     color: var(--light-blue);
   }

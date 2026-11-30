@@ -306,7 +306,8 @@ img {
             text-decoration: none;
             transition: all 0.2s ease;
 
-            &:hover {
+            &:hover,
+            &.is-previewing {
                 background: var(--light-blue);
                 color: var(--dark-blue);
                 transform: translateY(-2px);
@@ -386,7 +387,8 @@ img {
             background: #252525;
             color: var(--white);
 
-            &:hover {
+            &:hover,
+            &.is-previewing {
                 background: #2f3e46;
                 color: var(--light-blue);
             }

@@ -75,13 +75,48 @@
     initStaggeredReveal();
   }
 
-  if (supportsCrossDocVT) return;
-
   window.addEventListener('pageshow', function () {
     root.classList.remove('vt-leaving');
+    var previewing = document.querySelectorAll('.post-nav-previous a.is-previewing, .post-nav-next a.is-previewing');
+    previewing.forEach(function (el) {
+      el.classList.remove('is-previewing');
+    });
   });
 
+  function isMobileTouch() {
+    return window.matchMedia('(hover: none), (pointer: coarse), (max-width: 768px)').matches;
+  }
+
+  function handlePostNavClick(event, link) {
+    if (event.defaultPrevented) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    var preview = link.querySelector('.post-nav-preview');
+    if (!preview || !isMobileTouch()) return;
+
+    event.preventDefault();
+    link.classList.add('is-previewing');
+
+    window.setTimeout(function () {
+      if (supportsCrossDocVT || reducedMotion) {
+        window.location.href = link.href;
+      } else {
+        root.classList.add('vt-leaving');
+        window.setTimeout(function () {
+          window.location.href = link.href;
+        }, 180);
+      }
+    }, 1000);
+  }
+
   document.addEventListener('click', function (event) {
+    var postNavLink = event.target.closest('.post-nav-previous a, .post-nav-next a');
+    if (postNavLink) {
+      handlePostNavClick(event, postNavLink);
+      if (event.defaultPrevented) return;
+    }
+
+    if (supportsCrossDocVT) return;
     if (event.defaultPrevented || reducedMotion) return;
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
