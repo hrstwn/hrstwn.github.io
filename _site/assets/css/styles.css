@@ -203,6 +203,7 @@ nav {
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
+  width: 100vw;
 }
 
 .cloud-item {
@@ -368,7 +369,7 @@ img {
 .post-navigation .post-nav-next a.is-previewing .post-nav-preview {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0) rotate(-8deg);
+  transform: translateY(0) rotate(0deg);
 }
 .post-navigation .post-nav-previous a:hover::after, .post-navigation .post-nav-previous a.is-previewing::after,
 .post-navigation .post-nav-next a:hover::after,
