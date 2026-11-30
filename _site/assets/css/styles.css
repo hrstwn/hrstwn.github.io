@@ -3,7 +3,7 @@
 @import url("/assets/css/chubbo.css");
 :root {
   --black: #0e0e0e;
-  --black2: #20292a;
+  --black2: #1e2021;
   --white: #fff;
   --blue-gray: #85b4b3;
   --light-blue: #C7ECF2;
@@ -54,7 +54,7 @@ body {
   margin: 0;
   width: 100%;
   margin-top: 50px;
-  height: -webkit-fill-available;
+  height: max-content;
 }
 
 h1 {
@@ -151,6 +151,16 @@ nav {
   font-size: 14px !important;
 }
 
+#profile .contact,
+#footer .contact {
+  padding: 10px;
+  font-size: 14px !important;
+  display: flex;
+  font-size: 14px !important;
+  justify-content: center;
+  gap: 20px;
+}
+
 .tag_thumbnail {
   font-weight: normal;
   font-size: 8pt;
@@ -188,12 +198,53 @@ nav {
   margin: auto;
 }
 
+.cloud-bg {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cloud-item {
+  position: absolute;
+  left: 0;
+  background: url("/assets/img/site/logo.plain.svg") no-repeat center/contain;
+  opacity: var(--cloud-opacity, 0.35);
+  will-change: transform;
+  pointer-events: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .cloud-item {
+    opacity: calc(var(--cloud-opacity, 0.35) * 0.3);
+  }
+}
+@keyframes cloud-drift-right {
+  from {
+    transform: translate3d(-260px, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(100vw + 260px), 0, 0);
+  }
+}
+@keyframes cloud-drift-left {
+  from {
+    transform: translate3d(calc(100vw + 260px), 0, 0);
+  }
+  to {
+    transform: translate3d(-260px, 0, 0);
+  }
+}
 .container {
+  position: relative;
+  z-index: 1;
   width: 90%;
   margin: 0px auto 30px;
 }
 
 .container-hello {
+  position: relative;
+  z-index: 1;
   width: 100%;
   padding-top: 10vh;
   transition: all 0.5s;
@@ -245,7 +296,6 @@ img {
 
 .morework {
   float: right;
-  color: var(--black2);
   font-weight: bold;
   text-decoration: none;
   margin-bottom: 10%;
@@ -287,6 +337,25 @@ img {
   text-decoration: none;
   transition: all 0.2s ease;
 }
+.post-navigation .post-nav-previous a:after,
+.post-navigation .post-nav-next a:after {
+  content: "\f060";
+  font-family: "Font Awesome 7 Free";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  opacity: 0;
+  background: var(--dark-blue);
+  width: 1em;
+  padding: 10px;
+  border-radius: 10px;
+  transform: rotate(30deg) translate(-5px, -5px);
+  transition: all 0.1s ease 100ms;
+  font-size: 14pt;
+  color: white;
+}
 .post-navigation .post-nav-previous a:hover, .post-navigation .post-nav-previous a.is-previewing,
 .post-navigation .post-nav-next a:hover,
 .post-navigation .post-nav-next a.is-previewing {
@@ -299,7 +368,13 @@ img {
 .post-navigation .post-nav-next a.is-previewing .post-nav-preview {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0) rotate(-7deg);
+  transform: translateY(0) rotate(-8deg);
+}
+.post-navigation .post-nav-previous a:hover::after, .post-navigation .post-nav-previous a.is-previewing::after,
+.post-navigation .post-nav-next a:hover::after,
+.post-navigation .post-nav-next a.is-previewing::after {
+  opacity: 1;
+  transform: rotate(5deg) translate(-15px, -10px);
 }
 .post-navigation .post-nav-preview {
   position: absolute;
@@ -310,13 +385,13 @@ img {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  border-radius: 2px;
+  border-radius: 8px;
   border: 0;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(6px);
+  transform: translateY(6px) rotate(10deg);
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
   z-index: 20;
 }
@@ -327,6 +402,13 @@ img {
 .post-navigation .post-nav-next .post-nav-preview::after {
   left: auto;
   right: 24px;
+}
+.post-navigation .post-nav-next a::after {
+  content: "\f061";
+  left: auto;
+}
+.post-navigation .post-nav-next a:hover::after, .post-navigation .post-nav-next a.is-previewing::after {
+  transform: rotate(5deg) translate(15px, -10px);
 }
 .post-navigation .post-nav-label {
   font-size: 11px;
@@ -354,13 +436,13 @@ img {
   }
   .post-navigation .post-nav-previous a,
   .post-navigation .post-nav-next a {
-    background: #252525;
+    background: #252b2c;
     color: var(--white);
   }
   .post-navigation .post-nav-previous a:hover, .post-navigation .post-nav-previous a.is-previewing,
   .post-navigation .post-nav-next a:hover,
   .post-navigation .post-nav-next a.is-previewing {
-    background: #2f3e46;
+    background: #2f3c46;
     color: var(--light-blue);
   }
   .post-navigation .post-nav-preview {

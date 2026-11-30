@@ -2,45 +2,41 @@
 layout: default
 ---
 <div class="container">
-    
-<h1>{{ page.judul }}</h1>
 
-{% for tag in page.tags %}
+  <h1>{{ page.judul }}</h1>
+
+  {% for tag in page.tags %}
   {% assign tag_slug = tag | slugify: "raw" %}
-  <a class="tag-link"
-    href={{ site.baseurl | append: "/tags/" | append: tag_slug | append: "/" }}
-    rel="category tag">
+  <a class="tag-link" href={{ site.baseurl | append: "/tags/" | append: tag_slug | append: "/" }} rel="category tag">
     #{{ tag }}
   </a>
-{% endfor %}
-<br />
-<br />
-{{ content }}
+  {% endfor %}
+  <br />
+  <br />
+  {{ content }}
 
-<nav class="post-navigation" aria-label="Post navigation">
-  <div class="post-nav-previous">
-    {% if page.previous %}
+  <nav class="post-navigation" aria-label="Post navigation">
+    <div class="post-nav-previous">
+      {% if page.previous %}
       <a href="{{ page.previous.url }}" rel="prev">
         {% if page.previous.cover %}
-          <div class="post-nav-preview" style="background-image: url('{{ page.previous.cover }}');"></div>
+        <div class="post-nav-preview" style="background-image: url('{{ page.previous.cover }}');"></div>
         {% endif %}
-        <span class="post-nav-label">&larr; Previous</span>
+        <span class="post-nav-label">Older</span>
         <span class="post-nav-title">{{ page.previous.judul | default: page.previous.title }}</span>
       </a>
-    {% endif %}
-  </div>
-  <div class="post-nav-next">
-    {% if page.next %}
+      {% endif %}
+    </div>
+    <div class="post-nav-next">
+      {% if page.next %}
       <a href="{{ page.next.url }}" rel="next">
         {% if page.next.cover %}
-          <div class="post-nav-preview" style="background-image: url('{{ page.next.cover }}');"></div>
+        <div class="post-nav-preview" style="background-image: url('{{ page.next.cover }}');"></div>
         {% endif %}
-        <span class="post-nav-label">Next &rarr;</span>
+        <span class="post-nav-label">Newer</span>
         <span class="post-nav-title">{{ page.next.judul | default: page.next.title }}</span>
       </a>
-    {% endif %}
-  </div>
-</nav>
+      {% endif %}
+    </div>
+  </nav>
 </div>
-
-

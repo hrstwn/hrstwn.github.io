@@ -1,23 +1,25 @@
 <!doctype html>
 <html>
-  <head>
-    <meta charset="utf-8">
-    <script defer src="/js/lightbox.js"></script>
-    <link rel="stylesheet" href="/css/lightbox.css">
-    <title>hrstwn/</title>
-    <link rel="icon" type="image/png" href="/assets/img/site/icon.png">
-    <link rel="apple-touch-icon" href="/assets/img/site/icon.png">
-    <link rel="stylesheet" href="/assets/css/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <script>
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('vt-stagger');
-      }
-    </script>
-    <script defer src="/js/page-transition.js"></script>
-  </head>
-  <body>
-    <meta name="viewport" content="width=device-width">
+
+<head>
+  <meta charset="utf-8">
+  <script defer src="/js/lightbox.js"></script>
+  <link rel="stylesheet" href="/css/lightbox.css">
+  <title>hrstwn/</title>
+  <link rel="icon" type="image/png" href="/assets/img/site/icon.png">
+  <link rel="apple-touch-icon" href="/assets/img/site/icon.png">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="https://kit.fontawesome.com/29aa8fd0d5.js" crossorigin="anonymous"></script>
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('vt-stagger');
+    }
+  </script>
+  <script defer src="/js/page-transition.js"></script>
+</head>
+
+<body>
+  <meta name="viewport" content="width=device-width">
 <header class="topbar">
 <nav><ul>
   
@@ -31,7 +33,8 @@
 
 </header>
 
-    <section>
+  <section>
+    <div class="cloud-bg" aria-hidden="true"></div>
     <style>
         footer {
             display: none;
@@ -56,12 +59,14 @@
                 most of his time resting and making illustrations for children's books, animations, and for himself
                 along with a small team of friends in <a href="http://losmunos.com" target="_blank"> Losmunos. </a>
             </p>
-            <p>
-                <a href="mailto:hrstwn@outlook.com" class="fa fa-envelope" target="_blank"></a><a
-                    href="http://be.net/hrstwn" class="fa fa-behance" target="_blank"></a> <a
-                    href="http://instagram.com/_hrstwn" class="fa fa-instagram" target="_blank"></a> <a
-                    href="http://twitter.com/_hrstwn" class="fa fa-twitter" target="_blank"></a> <a
-                    href="http://github.com/hrstwn" class="fa fa-github" target="_blank"></a>
+            <p class="contact" style="justify-content: left;  padding: 0;">
+                <a href="mailto:hrstwn@outlook.com" target="_blank" aria-label="Email"><i
+                        class="fa-solid fa-envelope"></i></a><a href="http://be.net/hrstwn" target="_blank"
+                    aria-label="Behance"><i class="fa-brands fa-behance"></i></a> <a href="http://instagram.com/_hrstwn"
+                    target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a> <a
+                    href="http://twitter.com/_hrstwn" target="_blank" aria-label="Twitter"><i
+                        class="fa-brands fa-twitter"></i></a> <a href="http://github.com/hrstwn" target="_blank"
+                    aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
             </p>
             <br /><br />
         </div>
@@ -103,21 +108,26 @@ personal • blog
             See more of his works 🡢
         </a>
     </div>
+    <script defer src="/js/clouds.js"></script>
 </section>
-  </body>
-  <footer>
+</body>
+<footer>
   <div id="footer">
-<center>
-<p>
-<a href="mailto:hrstwn@outlook.com" class="fa fa-envelope" target="_blank"></a><a href="http://be.net/hrstwn" class="fa fa-behance" target="_blank"></a>   <a href="http://instagram.com/_hrstwn" class="fa fa-instagram" target="_blank"></a>   <a href="http://twitter.com/_hrstwn" class="fa fa-twitter" target="_blank"></a> <a href="http://github.com/hrstwn" class="fa fa-github" target="_blank"></a>
-</p>
-<p>
-© 2021. All rights reserved.
-</p>
-</center>
+    <center>
+        <div class="contact">
+            <a href="mailto:hrstwn@outlook.com" target="_blank" aria-label="Email"><i
+                    class="fa-solid fa-envelope"></i></a><a href="http://be.net/hrstwn" target="_blank"
+                aria-label="Behance"><i class="fa-brands fa-behance"></i></a> <a href="http://instagram.com/_hrstwn"
+                target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a> <a
+                href="http://twitter.com/_hrstwn" target="_blank" aria-label="Twitter"><i
+                    class="fa-brands fa-twitter"></i></a> <a href="http://github.com/hrstwn" target="_blank"
+                aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+        <p>
+            © 2021. All rights reserved.
+        </p>
+    </center>
 </div>
+</footer>
 
-
-  </footer>
 </html>
-
