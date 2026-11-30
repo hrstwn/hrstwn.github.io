@@ -1,94 +1,293 @@
-#lightbox {width: 100%; height: 100%; position: fixed; top: 0; left: 0; background: rgba(0,0,0,0.85); z-index: 9999999; line-height: 0; cursor: pointer; display: none;}
-#lightbox .img {
-    position: relative; 
-    top: 50%;
-    left: 50%;
-    -ms-transform: translateX(-50%) translateY(-50%);
-    -webkit-transform: translate(-50%,-50%);
-    transform: translate(-50%,-50%);
-    max-width: 100%;
-    max-height: 100%;
-}
-#lightbox .img img {opacity: 0; pointer-events: none; width: auto;}
-@media screen and (min-width: 1200px) {
-    #lightbox .img {
-        max-width: 1200px;
-    }
-}
-@media screen and (min-height: 1200px) {
-    #lightbox .img {
-        max-height: 1200px;
-    }
-}
-#lightbox span {display: block; position: fixed; bottom: 13px; height: 1.5em; line-height: 1.4em; width: 100%; text-align: center; color: white; text-shadow:
-    -1px -1px 0 #000,
-    1px -1px 0 #000,
-    -1px 1px 0 #000,
-    1px 1px 0 #000;  
+/* ─── Scroll lock ────────────────────────────────────────────────────────── */
+body.lb-lock {
+  overflow: hidden;
 }
 
-#lightbox span {display: none;}
+/* ─── Overlay animations ─────────────────────────────────────────────────── */
+@keyframes lb-overlay-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes lb-overlay-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
 
-#lightbox .videoWrapperContainer {
-    position: relative; 
-    top: 50%;
-    left: 50%;
-    -ms-transform: translateX(-50%) translateY(-50%);
-    -webkit-transform: translate(-50%,-50%);
-    transform: translate(-50%,-50%);
-    max-width: 900px;
-    max-height: 100%;
+/* Image reveal — scales up from 92% with a slight spring */
+@keyframes lb-img-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
-#lightbox .videoWrapperContainer .videoWrapper {
-    height: 0;
-    line-height: 0;
-    margin: 0;
-    padding: 0;
-    position: relative;
-    padding-bottom: 56.333%; /* custom */
-    background: black;
-} 
-#lightbox .videoWrapper iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-}   
-#lightbox #prev, #lightbox #next {height: 50px; line-height: 36px; display: none; margin-top: -25px; position: fixed; top: 50%; padding: 0 15px; cursor: pointer; text-decoration: none; z-index: 99; color: white; font-size: 60px;}
-#lightbox.gallery #prev, #lightbox.gallery #next {display: block;}
-#lightbox #prev {left: 0;}
-#lightbox #next {right: 0;}
-#lightbox #close {height: 50px; width: 50px; position: fixed; cursor: pointer; text-decoration: none; z-index: 99; right: 0; top: 0;}
-#lightbox #close:after, #lightbox #close:before {position: absolute; margin-top: 22px; margin-left: 14px; content: ""; height: 3px; background: white; width: 23px;
--webkit-transform-origin: 50% 50%;
--moz-transform-origin: 50% 50%;
--o-transform-origin: 50% 50%;
-transform-origin: 50% 50%;
-/* Safari */
--webkit-transform: rotate(-45deg);
-/* Firefox */
--moz-transform: rotate(-45deg);
-/* IE */
--ms-transform: rotate(-45deg);
-/* Opera */
--o-transform: rotate(-45deg);
+
+/* Navigation slide-in from the right */
+@keyframes lb-enter-right {
+  from { opacity: 0; transform: translateX(48px) scale(0.97); }
+  to   { opacity: 1; transform: translateX(0)    scale(1);    }
 }
-#lightbox #close:after {
-/* Safari */
--webkit-transform: rotate(45deg);
-/* Firefox */
--moz-transform: rotate(45deg);
-/* IE */
--ms-transform: rotate(45deg);
-/* Opera */
--o-transform: rotate(45deg);
+
+/* Navigation slide-in from the left */
+@keyframes lb-enter-left {
+  from { opacity: 0; transform: translateX(-48px) scale(0.97); }
+  to   { opacity: 1; transform: translateX(0)     scale(1);    }
 }
-#lightbox, #lightbox * {
-    -webkit-user-select: none;  
-    -moz-user-select: none;    
-    -ms-user-select: none;      
-    user-select: none;
+
+/* Navigation slide-out to the left */
+@keyframes lb-exit-left {
+  from { opacity: 1; transform: translateX(0)     scale(1);    }
+  to   { opacity: 0; transform: translateX(-48px) scale(0.97); }
+}
+
+/* Navigation slide-out to the right */
+@keyframes lb-exit-right {
+  from { opacity: 1; transform: translateX(0)    scale(1);    }
+  to   { opacity: 0; transform: translateX(48px) scale(0.97); }
+}
+
+/* ─── Overlay ────────────────────────────────────────────────────────────── */
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.88);
+  cursor: zoom-out;
+  align-items: center;
+  justify-content: center;
+}
+
+#lightbox.is-open {
+  display: flex;
+  animation: lb-overlay-in 220ms ease both;
+}
+
+#lightbox.is-closing {
+  animation: lb-overlay-out 200ms ease both;
+  pointer-events: none;
+}
+
+/* ─── Stage — contains the image/video, clips during transitions ─────────── */
+#lightbox .lb-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ─── Image wrapper ──────────────────────────────────────────────────────── */
+#lightbox .lb-img-wrap {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 60px 80px;
+  box-sizing: border-box;
+  pointer-events: auto;
+  cursor: zoom-out; /* clicking the dark padding closes the lightbox */
+}
+
+/* Opening animation */
+#lightbox .lb-img-wrap.lb-anim-in {
+  animation: lb-img-in 300ms cubic-bezier(0.34, 1.3, 0.64, 1) both;
+}
+
+/* Navigation enter animations */
+#lightbox .lb-img-wrap.lb-anim-enter-right {
+  transform: translateX(48px) scale(0.97);
+  opacity: 0;
+  transition: transform 280ms cubic-bezier(0.25, 0.8, 0.25, 1),
+              opacity   240ms ease;
+}
+#lightbox .lb-img-wrap.lb-anim-enter-left {
+  transform: translateX(-48px) scale(0.97);
+  opacity: 0;
+  transition: transform 280ms cubic-bezier(0.25, 0.8, 0.25, 1),
+              opacity   240ms ease;
+}
+
+/* When the enter classes are removed, transition to resting state */
+#lightbox .lb-img-wrap {
+  transition: transform 280ms cubic-bezier(0.25, 0.8, 0.25, 1),
+              opacity   240ms ease;
+}
+
+/* Navigation exit animations */
+#lightbox .lb-img-wrap.lb-anim-exit-left {
+  transform: translateX(-48px) scale(0.97) !important;
+  opacity: 0 !important;
+  transition: transform 220ms ease,
+              opacity   200ms ease !important;
+  pointer-events: none;
+}
+#lightbox .lb-img-wrap.lb-anim-exit-right {
+  transform: translateX(48px) scale(0.97) !important;
+  opacity: 0 !important;
+  transition: transform 220ms ease,
+              opacity   200ms ease !important;
+  pointer-events: none;
+}
+
+#lightbox .lb-img-wrap img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+  cursor: default; /* image itself doesn't close */
+  /* override site-wide img rule */
+  margin: 0 !important;
+}
+
+/* ─── Caption ─────────────────────────────────────────────────────────────── */
+#lightbox .lb-caption {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ─── Shared button base ─────────────────────────────────────────────────── */
+#lightbox button {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+  transition: background 160ms, transform 120ms;
+  z-index: 10;
+  color: white;
+}
+
+#lightbox button:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(1.08);
+}
+
+/* ─── Close button ───────────────────────────────────────────────────────── */
+#lightbox #lb-close {
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+}
+
+#lightbox #lb-close::before,
+#lightbox #lb-close::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 2px;
+  background: white;
+  border-radius: 1px;
+}
+#lightbox #lb-close::before { transform: rotate(45deg); }
+#lightbox #lb-close::after  { transform: rotate(-45deg); }
+
+/* ─── Prev / Next buttons ────────────────────────────────────────────────── */
+#lightbox #lb-prev,
+#lightbox #lb-next {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1;
+  /* don't double-scale on hover — keep vertical centering */
+}
+
+#lightbox #lb-prev:hover,
+#lightbox #lb-next:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-50%) scale(1.08);
+}
+
+#lightbox #lb-prev { left: 14px; }
+#lightbox #lb-next { right: 14px; }
+
+/* ─── Video wrapper ───────────────────────────────────────────────────────── */
+#lightbox .lb-video-wrap {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 60px 24px;
+  box-sizing: border-box;
+  cursor: default;
+}
+
+#lightbox .lb-video-wrap .videoWrapper {
+  position: relative;
+  width: 90vw;
+  max-width: 900px;
+  padding-bottom: calc(90vw * 0.5625);
+  max-height: 80vh;
+  background: black;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#lightbox .lb-video-wrap .videoWrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ─── Clickable image trigger ────────────────────────────────────────────── */
+img.lb-trigger {
+  cursor: zoom-in;
+  transition: opacity 160ms, transform 200ms;
+}
+
+img.lb-trigger:hover {
+  opacity: 0.9;
+  transform: scale(1.01);
+}
+
+/* ─── No selection inside overlay ───────────────────────────────────────── */
+#lightbox,
+#lightbox * {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  #lightbox.is-open,
+  #lightbox.is-closing,
+  #lightbox .lb-img-wrap.lb-anim-in,
+  #lightbox .lb-img-wrap {
+    animation: none;
+    transition: none;
+  }
 }
