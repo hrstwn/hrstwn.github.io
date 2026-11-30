@@ -55,6 +55,7 @@ body {
   width: 100%;
   margin-top: 50px;
   height: max-content;
+  overflow-x: clip;
 }
 
 h1 {
@@ -369,7 +370,7 @@ img {
 .post-navigation .post-nav-next a.is-previewing .post-nav-preview {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0) rotate(0deg);
+  transform: translateY(0) rotate(-1deg);
 }
 .post-navigation .post-nav-previous a:hover::after, .post-navigation .post-nav-previous a.is-previewing::after,
 .post-navigation .post-nav-next a:hover::after,
