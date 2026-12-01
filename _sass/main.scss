@@ -297,14 +297,14 @@ nav {
     margin: 0px auto 10px;
     position: relative;
     overflow: hidden;
-    background-size: cover;
+    background-size: 120%;
     background-position: center;
     transition: all 0.1s;
     border-radius: 4px;
 }
 
 .thumb-unit:hover {
-    background-size: 105%;
+    background-size: 125%;
 }
 
 .thumb-overlay {

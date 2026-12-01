@@ -13,7 +13,7 @@ Rawon has always had a special place in my memories. For me it was a meal so war
 
 My parents moved right when I was about to go to elementary school, from a very calm, rural neighborhood in Dukun, Gresik, to a bustling, loud, but not too far away, Sidayu, Gresik. The decision was purely for survival. At that time, the salary for a civil servant was barely enough for the 3 of us, so my mom decided to open a small warung there. Selling all kinds of food to truck drivers and mostly civil servants at their lunch break, since the house was exactly beside the _Kantor Kecamatan._
 
-One of the dish she served was Rawon, of course. That's why the tweet from Baskoro about his idea of making a zine about the dish was exactly a magnet to me. I offered myself right away since he said that he wanted to collaborate with an illustrator. I had no experience illustrating and animating a zine but that spark of courage really pushed me.
+One of the dish she served was Rawon, of course. That's why the tweet from Baskoro about his idea of making a zine revolving the dish was exactly a magnet to me. I offered myself right away since he said that he wanted to collaborate with an illustrator. I had no experience illustrating and layouting a zine before but that spark of courage really pushed me.
 
 ![Rawon Subedo](/assets/img/posts/post6/cover.png)
 
