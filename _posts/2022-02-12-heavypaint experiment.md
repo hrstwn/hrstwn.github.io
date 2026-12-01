@@ -1,6 +1,5 @@
 ---
 layout: post
-judul: Attempt at Heavypaint
 title: Attempt at Heavypaint
 cover: /assets/img/posts/post4/cover.png
 tags: personal blog

@@ -1,7 +1,6 @@
 ---
 layout: post
 tags: clientswork illustration
-judul: New Friends
 title:  New Friends
 cover: /assets/img/posts/post2/cover.png
 description: 

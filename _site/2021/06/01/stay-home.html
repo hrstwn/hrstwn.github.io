@@ -102,8 +102,63 @@
                 aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
         </div>
         <p>
-            © 2021. All rights reserved.
+            © 2026. All rights reserved.
         </p>
+        <p id="surabaya-weather" aria-live="polite">
+            Loading Surabaya weather…
+        </p>
+
+        <script>
+            (async () => {
+                const weatherElement = document.getElementById("surabaya-weather");
+
+                try {
+                    const response = await fetch("https://api.open-meteo.com/v1/forecast?latitude=-7.3378&longitude=112.7377&current=rain,temperature_2m,weather_code&timezone=Asia%2FBangkok&forecast_days=1");
+
+                    if (!response.ok) {
+                        throw new Error(`Weather request failed: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    const temperature = data.current.temperature_2m;
+                    const rain = data.current.rain;
+                    const weatherCode = data.current.weather_code;
+
+                    const weatherConditions = {
+                        0: "Sunny",
+                        1: "Mostly sunny",
+                        2: "Partly cloudy",
+                        3: "Cloudy",
+                        45: "Foggy",
+                        48: "Foggy",
+                        51: "Light drizzle",
+                        53: "Drizzling",
+                        55: "Heavy drizzle",
+                        56: "Freezing drizzle",
+                        57: "Freezing drizzle",
+                        61: "Light rain",
+                        63: "Rainy",
+                        65: "Heavy rain",
+                        66: "Freezing rain",
+                        67: "Freezing rain",
+                        80: "Light rain showers",
+                        81: "Rain showers",
+                        82: "Heavy rain showers",
+                        85: "Snow showers",
+                        86: "Heavy snow showers",
+                        95: "Thunderstorm",
+                        96: "Thunderstorm with hail",
+                        99: "Severe thunderstorm with hail"
+                    };
+
+                    const condition = weatherConditions[weatherCode] || (rain > 0 ? "Rainy" : "Unknown conditions");
+                    weatherElement.textContent = `Surabaya: ${condition} · ${temperature}°C`;
+                } catch (error) {
+                    weatherElement.textContent = "Surabaya: weather unavailable";
+                    console.error(error);
+                }
+            })();
+        </script>
     </center>
 </div>
 </footer>

@@ -3,7 +3,7 @@ layout: default
 ---
 <div class="container">
 
-  <h1>{{ page.judul }}</h1>
+  <h1>{{ page.title }}</h1>
 
   {% for tag in page.tags %}
   {% assign tag_slug = tag | slugify: "raw" %}
@@ -23,7 +23,7 @@ layout: default
         <div class="post-nav-preview" style="background-image: url('{{ page.previous.cover }}');"></div>
         {% endif %}
         <span class="post-nav-label">Older</span>
-        <span class="post-nav-title">{{ page.previous.judul | default: page.previous.title }}</span>
+        <span class="post-nav-title">{{ page.previous.title }}</span>
       </a>
       {% endif %}
     </div>
@@ -34,7 +34,7 @@ layout: default
         <div class="post-nav-preview" style="background-image: url('{{ page.next.cover }}');"></div>
         {% endif %}
         <span class="post-nav-label">Newer</span>
-        <span class="post-nav-title">{{ page.next.judul | default: page.next.title }}</span>
+        <span class="post-nav-title">{{ page.next.title }}</span>
       </a>
       {% endif %}
     </div>
