@@ -374,7 +374,7 @@ img {
 .post-navigation .post-nav-next a.is-previewing .post-nav-preview {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0) rotate(-1deg);
+  transform: translateY(0) rotate(-6deg);
 }
 .post-navigation .post-nav-previous a:hover::after, .post-navigation .post-nav-previous a.is-previewing::after,
 .post-navigation .post-nav-next a:hover::after,
